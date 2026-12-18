@@ -1,0 +1,663 @@
+/* Ступени: геймификация в кабинете (уровни, серии, тепловая карта, значки, всплывашка, конфетти). */
+
+.confetti-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 200;
+}
+
+/* ---------- карточка уровня ---------- */
+.lv-card {
+  position: relative;
+  display: grid;
+  gap: 14px;
+  padding: 24px;
+  border-radius: var(--r-lg);
+  color: #fff;
+  overflow: hidden;
+  background:
+    radial-gradient(400px 260px at 100% 0%, rgba(255, 138, 61, 0.55), transparent 65%),
+    linear-gradient(140deg, #1c1d23, #2a1c17);
+}
+.lv-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+.lv-kicker {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+}
+.lv-n {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 6px;
+}
+.lv-n > b {
+  font-size: 64px;
+  line-height: 0.9;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  background: linear-gradient(135deg, #ffc07a, #ff5a1f);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.lv-n > span {
+  display: grid;
+  gap: 2px;
+}
+.lv-n strong {
+  font-size: 20px;
+  letter-spacing: -0.01em;
+}
+.lv-n > span > span {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.65);
+}
+.lv-stairs {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 72px;
+  flex: none;
+}
+.lv-stairs i {
+  width: 11px;
+  border-radius: 3px 3px 1px 1px;
+  background: rgba(255, 255, 255, 0.12);
+}
+.lv-stairs i.done {
+  background: linear-gradient(180deg, #ffa05c, #ff5a1f);
+}
+.lv-stairs i.cur {
+  background: #fff;
+  box-shadow: 0 0 16px rgba(255, 160, 92, 0.9);
+}
+.lv-bar {
+  height: 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+.lv-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #ffb547, #ff5a1f);
+  box-shadow: 0 0 12px rgba(255, 120, 50, 0.8);
+  transition: width 1s var(--ease);
+}
+.lv-next {
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.7);
+}
+.lv-card.compact .lv-n > b {
+  font-size: 54px;
+}
+
+/* ---------- серия ---------- */
+.streak-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+.streak-card.hot {
+  background: linear-gradient(135deg, var(--streak-a), var(--streak-b));
+  border-color: var(--streak-bd);
+}
+.streak-ico {
+  width: 46px;
+  height: 46px;
+  flex: none;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: var(--bg-2);
+  color: var(--faint);
+}
+.streak-card.hot .streak-ico {
+  background: linear-gradient(160deg, #ffb547, #ff5a1f);
+  color: #fff;
+  box-shadow: 0 10px 22px -10px rgba(255, 90, 31, 0.9);
+}
+.streak-card.hot .streak-ico svg {
+  animation: flame 1.6s ease-in-out infinite;
+}
+@keyframes flame {
+  50% {
+    transform: scale(1.12) rotate(-4deg);
+  }
+}
+.streak-n {
+  display: block;
+  font-size: 18px;
+  letter-spacing: -0.01em;
+}
+.streak-sub {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+}
+.streak-best {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-weight: 700;
+  font-size: 14px;
+}
+.streak-best svg {
+  color: #f5a524;
+}
+
+/* ---------- тепловая карта ---------- */
+.heat {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.heat-scroll {
+  position: relative;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  padding-bottom: 2px;
+}
+.heat-months,
+.heat-grid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(12px, 1fr);
+  gap: 4px;
+  min-width: 330px;
+}
+.heat-months span {
+  font-size: 11px;
+  color: var(--faint);
+  white-space: nowrap;
+  overflow: visible;
+  height: 14px;
+}
+.heat-col {
+  display: grid;
+  grid-template-rows: repeat(7, 1fr);
+  gap: 4px;
+}
+.heat i,
+.heat-scale i {
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 3px;
+  background: var(--bg-2);
+}
+.heat i.h1 {
+  background: #ffd9c4;
+}
+.heat i.h2 {
+  background: #ffae85;
+}
+.heat i.h3 {
+  background: #ff7a45;
+}
+.heat i.h4 {
+  background: #e8480f;
+}
+.heat-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.heat-scale {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.heat-scale i {
+  width: 11px;
+}
+
+/* ---------- главная кабинета ---------- */
+.game-row {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.8fr) 1.2fr;
+  gap: 16px;
+}
+.game-act {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+.ach-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ach-dot {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  background: var(--bg-2);
+  color: var(--faint);
+}
+.ach-dot.on {
+  background: linear-gradient(160deg, #ffc07a, #ff5a1f);
+  color: #fff;
+  box-shadow: 0 8px 18px -10px rgba(255, 90, 31, 0.9);
+}
+
+/* ---------- страница достижений ---------- */
+.game-top {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: stretch;
+}
+.game-top .lv-card {
+  align-content: space-between;
+}
+.game-counts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  flex: 1;
+}
+.game-counts > div {
+  display: grid;
+  align-content: center;
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.game-counts b {
+  font-size: 28px;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.game-counts span {
+  font-size: 13px;
+  color: var(--muted);
+}
+.ach-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 12px;
+}
+.ach {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 4px;
+  padding: 20px 14px 16px;
+  text-align: center;
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  border: 1px dashed var(--line-2);
+  color: var(--muted);
+}
+.ach.on {
+  border-style: solid;
+  border-color: var(--line);
+  color: var(--ink);
+  transition:
+    transform 0.25s var(--ease),
+    box-shadow 0.25s;
+}
+.ach.on:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--sh-2);
+}
+.ach-ico {
+  width: 58px;
+  height: 58px;
+  margin-bottom: 8px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--bg-2);
+  color: var(--faint);
+}
+.ach.on .ach-ico {
+  background: radial-gradient(circle at 30% 25%, #ffd29a, #ff7a3d 55%, #e8480f);
+  color: #fff;
+  box-shadow:
+    0 0 0 5px var(--medal-ring),
+    0 12px 24px -10px rgba(232, 72, 15, 0.8);
+}
+.ach-ico svg {
+  width: 26px;
+  height: 26px;
+}
+.ach b {
+  font-size: 15px;
+}
+.ach-text {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.35;
+}
+.ach-date {
+  margin-top: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--accent-ink);
+}
+.game-bottom {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 16px;
+  align-items: start;
+}
+.ev-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+.ev-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--line);
+}
+.ev-list li:last-child {
+  border-bottom: 0;
+}
+.ev-ico {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: var(--bg-2);
+}
+.ev-lesson {
+  background: var(--info-soft);
+  color: var(--info);
+}
+.ev-quiz {
+  background: var(--violet-soft);
+  color: var(--violet);
+}
+.ev-hw {
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+.ev-course,
+.ev-review {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.ev-pts {
+  font-weight: 800;
+  color: var(--ok);
+  white-space: nowrap;
+}
+.pts-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.pts-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--bg);
+  font-size: 14.5px;
+}
+.pts-list b {
+  color: var(--accent-ink);
+}
+.lv-ladder {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+.lv-ladder li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  font-size: 14.5px;
+  color: var(--muted);
+}
+.lv-ladder-n {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--bg-2);
+}
+.lv-ladder li.done {
+  color: var(--ink);
+}
+.lv-ladder li.done .lv-ladder-n {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+.lv-ladder li.cur {
+  background: var(--accent-soft);
+  color: var(--ink);
+  font-weight: 700;
+}
+.lv-ladder li.cur .lv-ladder-n {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* ---------- всплывашка ---------- */
+.celebrate {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(16, 16, 20, 0.5);
+  backdrop-filter: blur(4px);
+  animation: fade-in 0.25s ease;
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+.celebrate-card {
+  width: min(420px, 100%);
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 34px 28px 28px;
+  text-align: center;
+  border-radius: 28px;
+  background: var(--surface);
+  box-shadow: var(--sh-3);
+  animation: pop-in 0.5s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.85) translateY(20px);
+  }
+}
+.celebrate-card h2 {
+  font-size: 26px;
+}
+.celebrate-medal {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  margin-bottom: 10px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: radial-gradient(circle at 30% 25%, #ffd29a, #ff7a3d 55%, #e8480f);
+  box-shadow:
+    0 0 0 8px var(--medal-ring),
+    0 20px 40px -14px rgba(232, 72, 15, 0.9);
+}
+.celebrate-medal svg {
+  width: 42px;
+  height: 42px;
+  position: relative;
+}
+.celebrate-medal b {
+  position: relative;
+  font-size: 44px;
+  font-weight: 800;
+}
+.celebrate-rays {
+  position: absolute;
+  inset: -34px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, rgba(255, 160, 92, 0.28) 0 10deg, transparent 10deg 30deg);
+  mask-image: radial-gradient(circle, #000 40%, transparent 70%);
+  -webkit-mask-image: radial-gradient(circle, #000 40%, transparent 70%);
+  animation: spin 14s linear infinite;
+  z-index: -1;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.celebrate-extra {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.celebrate .row {
+  margin-top: 8px;
+}
+
+@media (max-width: 1100px) {
+  .game-top,
+  .game-bottom {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 860px) {
+  .game-row {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .game-counts {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .lv-card {
+    padding: 20px;
+  }
+  .lv-n > b {
+    font-size: 52px;
+  }
+  .lv-stairs {
+    height: 56px;
+  }
+  .lv-stairs i {
+    width: 8px;
+  }
+  .ach-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .streak-sub {
+    font-size: 12.5px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .celebrate-rays,
+  .streak-card.hot .streak-ico svg {
+    animation: none;
+  }
+}
+.lv-card {
+  align-content: space-between;
+}
+.lv-mini {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.lv-mini > div {
+  display: grid;
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.lv-mini b {
+  font-size: 20px;
+  letter-spacing: -0.02em;
+}
+.lv-mini span {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+}
+.heat-months,
+.heat-grid {
+  grid-auto-columns: minmax(10px, 1fr);
+  gap: 3px;
+}
+.heat-col {
+  gap: 3px;
+}
+.celebrate-medal {
+  isolation: isolate;
+}
+.game-bottom > *,
+.game-row > *,
+.game-top > * {
+  min-width: 0;
+}
+.ev-list li .grow {
+  min-width: 0;
+  flex: 1 1 0;
+}
+/* тепловая карта прокручена к последним неделям */
+.heat-scroll {
+  direction: rtl;
+}
+.heat-scroll > * {
+  direction: ltr;
+}
+.ev-list,
+.pts-list,
+.lv-ladder {
+  grid-template-columns: minmax(0, 1fr);
+}

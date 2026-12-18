@@ -1,0 +1,44 @@
+{
+  "name": "stupeni",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ступени: платформа онлайн-школы. Курсы, уроки с видео, тесты, домашние задания с проверкой куратором, открытие уроков по расписанию, оплата ЮKassa, сертификаты, Telegram-бот, админка с аналитикой",
+  "scripts": {
+    "dev": "next dev -H 0.0.0.0 -p 3000",
+    "build": "next build",
+    "start": "next start -H 0.0.0.0 -p 3000",
+    "bot": "tsx scripts/bot-polling.ts",
+    "seed": "tsx scripts/seed.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=20.9"
+  },
+  "allowScripts": {
+    "better-sqlite3": true
+  },
+  "dependencies": {
+    "@fontsource-variable/onest": "^5.2.5",
+    "@pdf-lib/fontkit": "^1.1.1",
+    "better-sqlite3": "^12.11.1",
+    "next": "^16.5.2",
+    "nodemailer": "^7.0.13",
+    "pdf-lib": "^1.17.1",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^26.6.12",
+    "@types/nodemailer": "^8.0.2",
+    "@types/qrcode": "^1.5.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.12"
+  }
+}

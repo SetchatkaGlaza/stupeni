@@ -1,0 +1,352 @@
+/* Тёмная тема. Включается атрибутом data-theme="dark" на <html> (скрипт в layout ставит его до отрисовки). */
+
+:root {
+  --streak-a: #fff4ea;
+  --streak-b: #ffe7d6;
+  --streak-bd: #ffd2b5;
+  --medal-ring: #fff1e6;
+}
+
+:root[data-theme='dark'] {
+  --bg: #0e0f12;
+  --bg-2: #16171b;
+  --surface: #1a1b20;
+  --surface-2: #1f2026;
+  --ink: #f1efe9;
+  --ink-2: #c9c8c2;
+  --muted: #9b9da6;
+  --faint: #6f717a;
+  --line: #2a2b31;
+  --line-2: #36373e;
+  --line-3: #4a4c55;
+  --accent: #ff6a2e;
+  --accent-2: #ff8250;
+  --accent-soft: #2b1b13;
+  --accent-soft-2: #3a2216;
+  --accent-ink: #ff9d73;
+  --ok: #3fcf7c;
+  --ok-soft: #11261a;
+  --ok-ink: #7ee2a6;
+  --ok-solid: #1a8f4a;
+  --ok-solid-hover: #20a556;
+  --warn: #f2a93b;
+  --warn-soft: #2b2112;
+  --warn-ink: #f7c77a;
+  --err: #ff6f6f;
+  --err-soft: #2d1617;
+  --err-ink: #ffa3a3;
+  --info: #7aa2ff;
+  --info-soft: #141c31;
+  --info-ink: #a9c2ff;
+  --violet: #a08cff;
+  --violet-soft: #221c3a;
+  --solid: #f1efe9;
+  --solid-hover: #ffffff;
+  --on-solid: #121317;
+  --deep: #16171c;
+  --glass: rgba(22, 23, 28, 0.9);
+  --selection: #5a2a14;
+  --note-bg: linear-gradient(180deg, #221d14, #1f1a12);
+  --note-bd: #3a3020;
+  --mark: #6b5310;
+  --streak-a: #2a1c13;
+  --streak-b: #24170f;
+  --streak-bd: #4a2a17;
+  --medal-ring: #2b1b13;
+  --sh-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --sh-2: 0 10px 30px -12px rgba(0, 0, 0, 0.7), 0 2px 6px rgba(0, 0, 0, 0.3);
+  --sh-3: 0 28px 70px -24px rgba(0, 0, 0, 0.85);
+  color-scheme: dark;
+}
+
+/* плавная смена темы (только во время переключения, чтобы не тормозить остальные анимации) */
+:root.theme-anim,
+:root.theme-anim *,
+:root.theme-anim *::before,
+:root.theme-anim *::after {
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.2s ease,
+    fill 0.3s ease !important;
+}
+
+/* «бумажные» элементы остаются светлыми и в тёмной теме: сертификат, превью Telegram */
+:root[data-theme='dark'] :is(.cert, .cert-mini, .bc-tg) {
+  --bg: #f6f5f1;
+  --bg-2: #efede7;
+  --surface: #ffffff;
+  --ink: #15161a;
+  --ink-2: #3a3c43;
+  --muted: #6c6f78;
+  --faint: #9a9ca3;
+  --line: #e6e3dc;
+  --line-2: #d9d5cc;
+  --accent: #ff5a1f;
+  --accent-ink: #b8380a;
+  --accent-soft: #fff0e8;
+  color: var(--ink);
+}
+:root[data-theme='dark'] .cert {
+  border-color: transparent;
+}
+
+/* шапки и панели с полупрозрачным светлым фоном */
+
+/* поля ввода */
+:root[data-theme='dark'] :is(.input, .select, .textarea) {
+  background-color: var(--bg-2);
+}
+:root[data-theme='dark'] :is(.input, .select, .textarea):focus {
+  background-color: var(--surface);
+}
+:root[data-theme='dark'] .select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='m1 1.5 5 5 5-5' stroke='%239b9da6' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+:root[data-theme='dark'] kbd {
+  background: var(--bg-2);
+}
+
+/* карточки и блоки */
+:root[data-theme='dark'] .card,
+:root[data-theme='dark'] .course-card {
+  border-color: var(--line);
+}
+:root[data-theme='dark'] .dark-band,
+:root[data-theme='dark'] .demo-bar {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+:root[data-theme='dark'] .lv-card {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+:root[data-theme='dark'] .prose pre {
+  background: #0a0b0d;
+  border: 1px solid var(--line);
+}
+:root[data-theme='dark'] .video {
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+/* лестница на главной и тепловая карта */
+:root[data-theme='dark'] .stair:nth-child(1) .stair-riser {
+  background: #3a2216;
+}
+:root[data-theme='dark'] .stair:nth-child(2) .stair-riser {
+  background: #6b3216;
+}
+:root[data-theme='dark'] .stair:nth-child(3) .stair-riser {
+  background: #b04a1c;
+}
+:root[data-theme='dark'] .heat i {
+  background: #22232a;
+}
+:root[data-theme='dark'] .heat i.h1 {
+  background: #4a2414;
+}
+:root[data-theme='dark'] .heat i.h2 {
+  background: #8a3a17;
+}
+:root[data-theme='dark'] .heat i.h3 {
+  background: #d4541f;
+}
+:root[data-theme='dark'] .heat i.h4 {
+  background: #ff7a45;
+}
+
+/* мелочи */
+:root[data-theme='dark'] .switch::after {
+  background: #f1efe9;
+}
+:root[data-theme='dark'] .switch-row input:checked + .switch::after {
+  background: #fff;
+}
+:root[data-theme='dark'] .cmdk-scrim {
+  background: rgba(0, 0, 0, 0.6);
+}
+:root[data-theme='dark'] .vp-osd {
+  background: rgba(0, 0, 0, 0.7);
+}
+:root[data-theme='dark'] img:not([src$='.svg']):not(.keep-bright) {
+  filter: brightness(0.94);
+}
+
+/* ---------- переключатель темы ---------- */
+.theme-btn {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-2);
+  cursor: pointer;
+  overflow: hidden;
+  transition:
+    border-color 0.15s,
+    color 0.15s;
+}
+.theme-btn:hover {
+  border-color: var(--line-2);
+  color: var(--ink);
+}
+.theme-btn svg {
+  position: absolute;
+  width: 19px;
+  height: 19px;
+  transition:
+    transform 0.45s var(--ease),
+    opacity 0.3s;
+}
+.theme-btn .t-sun {
+  transform: rotate(0) scale(1);
+}
+.theme-btn .t-moon {
+  transform: rotate(-90deg) scale(0.4);
+  opacity: 0;
+}
+:root[data-theme='dark'] .theme-btn .t-sun {
+  transform: rotate(90deg) scale(0.4);
+  opacity: 0;
+}
+:root[data-theme='dark'] .theme-btn .t-moon {
+  transform: rotate(0) scale(1);
+  opacity: 1;
+}
+
+.theme-seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+}
+.theme-seg button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--muted);
+  font: 600 14px/1 var(--font);
+  cursor: pointer;
+}
+.theme-seg button:hover {
+  color: var(--ink);
+}
+.theme-seg button[aria-pressed='true'] {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--sh-1);
+}
+.theme-seg svg {
+  width: 16px;
+  height: 16px;
+}
+.theme-previews {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.theme-card {
+  display: grid;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 16px;
+  border: 2px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font: 600 14px/1.2 var(--font);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    transform 0.15s var(--ease);
+}
+.theme-card:hover {
+  transform: translateY(-2px);
+}
+.theme-card[aria-pressed='true'] {
+  border-color: var(--accent);
+}
+.theme-card .tp {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(127, 127, 127, 0.2);
+}
+.theme-card .tp i {
+  position: absolute;
+  border-radius: 4px;
+}
+.tp-light {
+  background: #f6f5f1;
+}
+.tp-dark {
+  background: #0e0f12;
+}
+.tp-sys {
+  background: linear-gradient(115deg, #f6f5f1 50%, #0e0f12 50%);
+}
+.tp .s1 {
+  left: 8%;
+  top: 12%;
+  width: 22%;
+  bottom: 12%;
+}
+.tp .s2 {
+  left: 36%;
+  top: 14%;
+  width: 40%;
+  height: 12%;
+  background: #ff5a1f;
+}
+.tp .s3 {
+  left: 36%;
+  top: 36%;
+  right: 8%;
+  height: 46%;
+}
+.tp-light .s1,
+.tp-light .s3 {
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+.tp-dark .s1,
+.tp-dark .s3 {
+  background: #1a1b20;
+}
+.tp-sys .s1 {
+  background: #fff;
+}
+.tp-sys .s3 {
+  background: #1a1b20;
+}
+.theme-card span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 4px 2px;
+}
+@media (max-width: 520px) {
+  .theme-previews {
+    gap: 8px;
+  }
+  .theme-card {
+    padding: 6px;
+    font-size: 13px;
+  }
+}
+
+/* аккордеон: плюс светлым штрихом */
+:root[data-theme='dark'] .acc > summary::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none'%3E%3Cpath d='M6 1v10M1 6h10' stroke='%23f1efe9' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+}
